@@ -22,6 +22,9 @@ if (!STORY.trim() || STORY !== STORY.trim()) {
 if (/[\r\n\t]/.test(STORY)) {
   throw new Error("entry line must be a single line with no tabs");
 }
+if (STORY.includes("  ")) {
+  throw new Error("entry line must not contain double spaces");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", STORY + "\n", "utf8");
